@@ -1,0 +1,15 @@
+[2026-11-20 12:48:16,352] INFO in app: Use model: baseline_const
+[2026-11-20 12:48:16,425] INFO in _internal: WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+[2026-11-20 12:48:16,426] INFO in _internal: Press CTRL+C to quit
+[2026-11-20 12:48:16,433] INFO in _internal:  * Restarting with stat
+[2026-11-20 12:48:17,396] INFO in app: Use model: baseline_const
+[2026-11-20 12:48:17,426] WARNING in _internal:  * Debugger is active!
+[2026-11-20 12:48:17,434] INFO in _internal:  * Debugger PIN: 543-575-223
+[2026-11-20 12:48:34,948] INFO in _internal: 127.0.0.1 - - [20/Nov/2026 12:48:34] "GET / HTTP/1.1" 200 -
+[2026-11-20 12:48:35,145] INFO in _internal: 127.0.0.1 - - [20/Nov/2026 12:48:35] "GET /favicon.ico HTTP/1.1" 404 -
+[2026-11-20 12:48:59,186] INFO in _internal: 127.0.0.1 - - [20/Nov/2026 12:48:59] "POST /api/numbers HTTP/1.1" 401 -
+[2026-11-20 12:49:02,648] INFO in _internal: 127.0.0.1 - - [20/Nov/2026 12:49:02] "POST /api/numbers HTTP/1.1" 401 -
+[2026-11-20 12:49:13,376] INFO in _internal: 127.0.0.1 - - [20/Nov/2026 12:49:13] "POST /api/numbers HTTP/1.1" 401 -
+[2026-11-20 12:49:18,294] INFO in _internal: 127.0.0.1 - - [20/Nov/2026 12:49:18] "POST /api/numbers HTTP/1.1" 401 -
+[2026-11-20 12:49:23,056] INFO in _internal: 127.0.0.1 - - [20/Nov/2026 12:49:23] "POST /api/numbers HTTP/1.1" 401 -
