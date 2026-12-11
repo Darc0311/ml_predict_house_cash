@@ -17,6 +17,8 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 
+
+
 # ----------------------------- Конфигурация -----------------------------
 DATA_PATH = "features/all_features.csv"
 TARGET_COL = "price"
