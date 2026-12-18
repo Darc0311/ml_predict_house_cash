@@ -1,0 +1,12 @@
+preprocess:
+  data_dir: ./data
+  out_dir: ./features
+  out_name: all_features.csv
+
+train:
+  data_path: features/all_features.csv
+  target_col: price
+  test_size: 0.2
+  random_state: 42
+  model: ridge
+  alpha: 100

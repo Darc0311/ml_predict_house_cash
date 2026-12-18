@@ -1,0 +1,12 @@
+stages:
+  preprocess:
+    cmd: python preprocess.py --folder ${preprocess.data_dir} --out-dir ${preprocess.out_dir} --out-name ${preprocess.out_name}
+    deps:
+      - preprocess.py
+      - ${preprocess.data_dir}
+    params:
+      - preprocess.data_dir
+      - preprocess.out_dir
+      - preprocess.out_name
+    outs:
+      - ${preprocess.out_dir}/${preprocess.out_name}

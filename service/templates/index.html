@@ -5,39 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Форма ввода чисел</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .form-container { max-width: 400px; margin: 0 auto; }
+        input[type="number"], input[type="text"] {
+            width: 100%; padding: 10px; margin-bottom: 15px;
+            border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
         }
-        
-        .form-container {
-            max-width: 400px;
-            margin: 0 auto;
-        }
-        
-        input[type="number"] {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-        
         button {
-            width: 100%;
-            padding: 10px;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            margin-top: 10px;
-            margin-bottom: 10px;
+            width: 100%; padding: 10px; background-color: #007bff; color: white;
+            border: none; border-radius: 4px; cursor: pointer;
+            margin-top: 10px; margin-bottom: 10px;
         }
-        
-        button:hover {
-            background-color: #0056b3;
-        }
+        button:hover { background-color: #0056b3; }
     </style>
 </head>
 <body>
@@ -48,7 +27,7 @@
             <input type="number" id="num2" placeholder="Количество комнат" required>
             <input type="number" id="num3" placeholder="Этажей в доме" required>
             <input type="number" id="num4" placeholder="Этаж квартиры" required>
-            <input id="token" placeholder="Секретный токен" required>
+            <input type="text" id="token" placeholder="Секретный токен" value="secret_token" required>
             <button type="button" onclick="submitForm()">Отправить</button>
         </form>
         <div id="response"></div>
@@ -62,12 +41,7 @@
             const num4 = document.getElementById('num4').value;
             const token = document.getElementById('token').value;
 
-            const data = {
-                area: num1,
-                rooms: num2,
-                total_floors: num3,
-                floor: num4
-            };
+            const data = { area: num1, rooms: num2, total_floors: num3, floor: num4 };
 
             fetch('/api/numbers', {
                 method: 'POST',
@@ -79,19 +53,20 @@
             })
             .then(response => response.json())
             .then(data => {
-                if(data['status'] == 'success'){
+                if (data['status'] === 'success') {
                     const price = parseInt(data['data']);
-                    if(price > 0){
-                        const price_millions = parseInt(price / 1000_000);
-                        const price_thousands = parseInt((price % 1000_000) / 1000);
-                        document.getElementById('response').innerText = 'Примерная цена: ' + price_millions + ' млн ' + price_thousands + ' тыc руб.';
+                    if (price > 0) {
+                        const price_millions = parseInt(price / 1000000);
+                        const price_thousands = parseInt((price % 1000000) / 1000);
+                        document.getElementById('response').innerText =
+                            'Примерная цена: ' + price_millions + ' млн ' + price_thousands + ' тыс руб.';
                     } else {
-                        document.getElementById('response').innerText = 'Предсказана отрицательная цена.'
+                        document.getElementById('response').innerText = 'Предсказана отрицательная цена.';
                     }
-               } else {
-                    document.getElementById('response').innerText = 'Ошибка при обработке данных на сервере';
+                } else {
+                    document.getElementById('response').innerText =
+                        'Ошибка при обработке данных на сервере: ' + (data['data'] || '');
                 }
-                
             })
             .catch(error => {
                 console.error('Ошибка:', error);
@@ -100,5 +75,4 @@
         }
     </script>
 </body>
-</head>
 </html>
