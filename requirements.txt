@@ -9,5 +9,6 @@ dvc
 flask-cors
 boto3
 python-dotenv
-flask_httpauth 
+flask_httpauth
 locust
+numpy

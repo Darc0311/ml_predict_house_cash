@@ -1,0 +1,42 @@
+[2026-12-18 13:03:01,061] INFO in app: Use model: baseline_const
+[2026-12-18 13:03:01,063] INFO in app: Model metrics: {'model': 'baseline_const', 'n_samples': 1, 'mae': 500000.0, 'rmse': 500000.0, 'mape': 5.263157894736842}
+[2026-12-18 13:03:01,063] INFO in app: Model metrics: {'model': 'lin_reg', 'error': 'lin_reg ещё не обучена'}
+[2026-12-18 13:03:01,142] INFO in _internal: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[2026-12-18 13:03:01,142] INFO in _internal: [33mPress CTRL+C to quit[0m
+[2026-12-18 13:03:01,148] INFO in _internal:  * Restarting with stat
+[2026-12-18 13:03:01,754] INFO in app: Use model: baseline_const
+[2026-12-18 13:03:01,755] INFO in app: Model metrics: {'model': 'baseline_const', 'n_samples': 1, 'mae': 500000.0, 'rmse': 500000.0, 'mape': 5.263157894736842}
+[2026-12-18 13:03:01,755] INFO in app: Model metrics: {'model': 'lin_reg', 'error': 'lin_reg ещё не обучена'}
+[2026-12-18 13:03:01,766] WARNING in _internal:  * Debugger is active!
+[2026-12-18 13:03:01,772] INFO in _internal:  * Debugger PIN: 543-575-223
+[2026-12-18 13:04:42,935] INFO in _internal: 127.0.0.1 - - [18/Dec/2026 13:04:42] "GET / HTTP/1.1" 200 -
+[2026-12-18 13:04:43,105] INFO in _internal: 127.0.0.1 - - [18/Dec/2026 13:04:43] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+[2026-12-18 13:05:02,233] INFO in app: Request data: {'area': '4', 'rooms': '3', 'total_floors': '6', 'floor': '1'}
+[2026-12-18 13:05:02,234] INFO in app: Prediction: 10000000 | Features: {'total_meters': 4.0, 'floors_count': 6, 'rooms_1': False, 'rooms_2': False, 'rooms_3': True, 'first_floor': True, 'last_floor': False}
+[2026-12-18 13:05:02,234] INFO in _internal: 127.0.0.1 - - [18/Dec/2026 13:05:02] "POST /api/numbers HTTP/1.1" 200 -
+[2026-12-18 13:05:05,342] INFO in app: Request data: {'area': '4', 'rooms': '3', 'total_floors': '6', 'floor': '4'}
+[2026-12-18 13:05:05,343] INFO in app: Prediction: 10000000 | Features: {'total_meters': 4.0, 'floors_count': 6, 'rooms_1': False, 'rooms_2': False, 'rooms_3': True, 'first_floor': False, 'last_floor': False}
+[2026-12-18 13:05:05,346] INFO in _internal: 127.0.0.1 - - [18/Dec/2026 13:05:05] "POST /api/numbers HTTP/1.1" 200 -
+[2026-12-18 13:05:05,845] INFO in app: Request data: {'area': '4', 'rooms': '3', 'total_floors': '6', 'floor': '4'}
+[2026-12-18 13:05:05,846] INFO in app: Prediction: 10000000 | Features: {'total_meters': 4.0, 'floors_count': 6, 'rooms_1': False, 'rooms_2': False, 'rooms_3': True, 'first_floor': False, 'last_floor': False}
+[2026-12-18 13:05:05,848] INFO in _internal: 127.0.0.1 - - [18/Dec/2026 13:05:05] "POST /api/numbers HTTP/1.1" 200 -
+[2026-12-18 13:05:06,031] INFO in app: Request data: {'area': '4', 'rooms': '3', 'total_floors': '6', 'floor': '4'}
+[2026-12-18 13:05:06,031] INFO in app: Prediction: 10000000 | Features: {'total_meters': 4.0, 'floors_count': 6, 'rooms_1': False, 'rooms_2': False, 'rooms_3': True, 'first_floor': False, 'last_floor': False}
+[2026-12-18 13:05:06,033] INFO in _internal: 127.0.0.1 - - [18/Dec/2026 13:05:06] "POST /api/numbers HTTP/1.1" 200 -
+[2026-12-18 13:05:06,229] INFO in app: Request data: {'area': '4', 'rooms': '3', 'total_floors': '6', 'floor': '4'}
+[2026-12-18 13:05:06,229] INFO in app: Prediction: 10000000 | Features: {'total_meters': 4.0, 'floors_count': 6, 'rooms_1': False, 'rooms_2': False, 'rooms_3': True, 'first_floor': False, 'last_floor': False}
+[2026-12-18 13:05:06,231] INFO in _internal: 127.0.0.1 - - [18/Dec/2026 13:05:06] "POST /api/numbers HTTP/1.1" 200 -
+[2026-12-18 13:05:06,401] INFO in app: Request data: {'area': '4', 'rooms': '3', 'total_floors': '6', 'floor': '4'}
+[2026-12-18 13:05:06,402] INFO in app: Prediction: 10000000 | Features: {'total_meters': 4.0, 'floors_count': 6, 'rooms_1': False, 'rooms_2': False, 'rooms_3': True, 'first_floor': False, 'last_floor': False}
+[2026-12-18 13:05:06,404] INFO in _internal: 127.0.0.1 - - [18/Dec/2026 13:05:06] "POST /api/numbers HTTP/1.1" 200 -
+[2026-12-18 13:05:09,105] INFO in app: Request data: {'area': '4', 'rooms': '3', 'total_floors': '6', 'floor': '7'}
+[2026-12-18 13:05:09,106] INFO in app: Prediction: 10000000 | Features: {'total_meters': 4.0, 'floors_count': 6, 'rooms_1': False, 'rooms_2': False, 'rooms_3': True, 'first_floor': False, 'last_floor': False}
+[2026-12-18 13:05:09,108] INFO in _internal: 127.0.0.1 - - [18/Dec/2026 13:05:09] "POST /api/numbers HTTP/1.1" 200 -
+[2026-12-18 13:05:35,220] INFO in app: Request data: {'area': 56.0, 'rooms': 2, 'total_floors': 9, 'floor': 5}
+[2026-12-18 13:05:35,220] INFO in app: Prediction: 10000000 | Features: {'total_meters': 56.0, 'floors_count': 9, 'rooms_1': False, 'rooms_2': True, 'rooms_3': False, 'first_floor': False, 'last_floor': False}
+[2026-12-18 13:05:35,223] INFO in _internal: 127.0.0.1 - - [18/Dec/2026 13:05:35] "POST /api/numbers HTTP/1.1" 200 -
+[2026-12-18 13:05:41,074] INFO in _internal: 127.0.0.1 - - [18/Dec/2026 13:05:41] "GET /api/metrics HTTP/1.1" 200 -
+[2026-12-18 13:05:49,651] INFO in app: Request data: {'area': 'abc'}
+[2026-12-18 13:05:49,652] WARNING in app: Parse error: could not convert string to float: 'abc'
+[2026-12-18 13:05:49,654] INFO in _internal: 127.0.0.1 - - [18/Dec/2026 13:05:49] "[31m[1mPOST /api/numbers HTTP/1.1[0m" 400 -
