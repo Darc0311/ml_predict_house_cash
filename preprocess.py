@@ -1,6 +1,8 @@
+import argparse
+import glob
 import os
 import re
-import glob
+
 import pandas as pd
 
 
@@ -10,14 +12,12 @@ ID_COLUMN_CANDIDATES = ["sNO6x href", "sNO6x  href", "href"]
 
 def find_id_column(df: pd.DataFrame) -> int | None:
     """Ищет индекс колонки, содержащей ссылки на объявления domclick."""
-    # 1. По точному совпадению заголовка в первых строках
     for col_idx in df.columns:
         for row_idx in range(min(5, len(df))):
             cell = str(df.iat[row_idx, col_idx]).strip().lower()
             if cell in [c.lower() for c in ID_COLUMN_CANDIDATES]:
                 return col_idx
 
-    # 2. Fallback: ищем колонку, где большинство значений — ссылки на domclick card
     for col_idx in df.columns:
         col_vals = df[col_idx].dropna().astype(str)
         if len(col_vals) == 0:
@@ -25,7 +25,6 @@ def find_id_column(df: pd.DataFrame) -> int | None:
         hits = col_vals.str.contains(r"/card/[a-z_]+__\d+", regex=True).sum()
         if hits >= max(1, len(col_vals) * 0.5):
             return col_idx
-
     return None
 
 
@@ -94,9 +93,8 @@ def process_excel_file(path: str) -> pd.DataFrame:
     for _, row in df.iterrows():
         id_value = extract_id_from_url(str(row.iloc[id_col]))
         if id_value is None:
-            continue  # пропускаем строки без id (шапка, пустые и т.п.)
+            continue
 
-        # Для остальных признаков склеиваем все ячейки, КРОМЕ колонки со ссылкой
         other_text = " | ".join(
             str(v) for i, v in enumerate(row.values)
             if i != id_col and str(v).strip()
@@ -109,8 +107,7 @@ def process_excel_file(path: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def main(folder: str, out_dir: str = "features",
-         out_name: str = "raw_features.csv"):
+def main(folder: str, out_dir: str = "features", out_name: str = "all_features.csv"):
     files = glob.glob(os.path.join(folder, "*.xls*"))
     if not files:
         print(f"В папке '{folder}' не найдено Excel-файлов.")
@@ -149,4 +146,9 @@ def main(folder: str, out_dir: str = "features",
 
 
 if __name__ == "__main__":
-    main(folder="./data", out_dir="./features")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--folder", default="./data")
+    parser.add_argument("--out-dir", default="features")
+    parser.add_argument("--out-name", default="all_features.csv")
+    args = parser.parse_args()
+    main(folder=args.folder, out_dir=args.out_dir, out_name=args.out_name)
