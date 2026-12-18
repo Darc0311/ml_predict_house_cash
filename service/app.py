@@ -1,11 +1,16 @@
 import argparse
-from datetime import datetime
 import json
 import os
 import sqlite3
+from datetime import datetime
 from logging.config import dictConfig
 
-from flask import Flask, render_template, request
+import dotenv
+import joblib
+import pandas as pd
+from flask import Flask, jsonify, render_template, request
+from flask_cors import CORS
+from flask_httpauth import HTTPTokenAuth
 
 dictConfig(
     {
@@ -34,18 +39,27 @@ dictConfig(
 
 app = Flask(__name__)
 
-import dotenv
 config = {
-    **dotenv.dotenv_values('.env.example'),
-    **{k: v for k, v in dotenv.dotenv_values('.env').items() if v is not None},
+    **dotenv.dotenv_values(".env.example"),
+    **{k: v for k, v in dotenv.dotenv_values(".env").items() if v is not None},
 }
 
-from flask_cors import CORS
-cors = CORS(app, resources={r"/api/*": {"origins": config.get("ORIGIN", "http://localhost:5500")}})
+APP_TOKEN = config.get("APP_TOKEN") or "secret_token"
+MODEL_NAME = config.get("MODEL_NAME", "baseline_const")
+ORIGIN = config.get("ORIGIN", "http://localhost:5000")
+PORT = int(config.get("PORT", 5000))
 
-from flask_httpauth import HTTPTokenAuth
-auth = HTTPTokenAuth(scheme='Bearer')
-tokens = {config['APP_TOKEN']: "user1"}
+for key in (
+    "MLFLOW_TRACKING_URI", "MLFLOW_MODEL_NAME", "CHAMPION_TAG", "CHAMPION_PATH",
+    "QWEN_API_BASE", "QWEN_API_KEY", "QWEN_MODEL", "QWEN_TIMEOUT",
+):
+    if config.get(key) and not os.getenv(key):
+        os.environ[key] = config[key]
+
+cors = CORS(app, resources={r"/api/*": {"origins": ORIGIN}})
+
+auth = HTTPTokenAuth(scheme="Bearer")
+tokens = {APP_TOKEN: "user1"}
 
 
 @auth.verify_token
@@ -56,17 +70,18 @@ def verify_token(token):
 
 try:
     from . import predict as prediction_models
+    from . import llm as llm_client
 except ImportError:
     import predict as prediction_models
+    import llm as llm_client
 
-MODEL_NAME = config.get("MODEL_NAME", "baseline_const")
 DB_PATH = "service/predictions.db"
 
 app.config["model_name"] = MODEL_NAME
 app.config["predictor"] = None
 
 
-# ----------------------------- Работа с SQLite -----------------------------
+# ----------------------------- SQLite -----------------------------
 def get_db_connection() -> sqlite3.Connection:
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
@@ -75,7 +90,6 @@ def get_db_connection() -> sqlite3.Connection:
 
 
 def init_db():
-    """Создает таблицу логов предсказаний в SQLite, если её еще нет."""
     with get_db_connection() as conn:
         conn.execute(
             """
@@ -94,14 +108,7 @@ def init_db():
         conn.commit()
 
 
-def log_prediction(
-    raw_input: dict,
-    features: dict | None,
-    output_price: int | None,
-    status: str,
-    error: str | None = None,
-):
-    """Записывает вход и выход модели в SQLite."""
+def log_prediction(raw_input, features, output_price, status, error=None):
     with get_db_connection() as conn:
         conn.execute(
             """
@@ -112,7 +119,7 @@ def log_prediction(
                 datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                 app.config.get("model_name", MODEL_NAME),
                 status,
-                json.dumps(raw_input, ensure_ascii=False),
+                json.dumps(raw_input or {}, ensure_ascii=False),
                 json.dumps(features, ensure_ascii=False) if features else None,
                 output_price,
                 error,
@@ -121,8 +128,7 @@ def log_prediction(
         conn.commit()
 
 
-def get_dashboard_data(limit: int = 100) -> tuple[list[dict], dict]:
-    """Возвращает последние записи и агрегированную статистику из SQLite."""
+def get_dashboard_data(limit: int = 100):
     with get_db_connection() as conn:
         stats_row = conn.execute(
             """
@@ -168,7 +174,47 @@ def get_dashboard_data(limit: int = 100) -> tuple[list[dict], dict]:
 init_db()
 
 
-# ----------------------------- Маршруты API -----------------------------
+# ----------------------------- Предиктор -----------------------------
+def load_predictor(name):
+    if name in prediction_models.MODELS:
+        obj = prediction_models.MODELS[name]
+        try:
+            import inspect
+            sig = inspect.signature(obj)
+            required = [
+                p for p in sig.parameters.values()
+                if p.default is inspect.Parameter.empty
+                and p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)
+            ]
+        except (TypeError, ValueError):
+            required = []
+        if not required:
+            predictor = obj()
+            if not callable(predictor):
+                raise RuntimeError(f"Загрузчик модели '{name}' не вернул callable")
+            return predictor
+        return obj
+    return joblib.load(name).predict
+
+
+def _parse_features(data):
+    total_meters = float(data["area"])
+    floors_count = int(data["total_floors"])
+    rooms = int(data["rooms"])
+    floor = int(data["floor"])
+    return {
+        "total_meters": total_meters,
+        "floors_count": floors_count,
+        "rooms_1": rooms == 1,
+        "rooms_2": rooms == 2,
+        "rooms_3": rooms == 3,
+        "first_floor": floor == 1,
+        "last_floor": floor == floors_count,
+        "floor": floor,
+    }
+
+
+# ----------------------------- Маршруты -----------------------------
 @app.route("/")
 def index():
     return render_template("index.html")
@@ -178,46 +224,90 @@ def index():
 @auth.login_required
 def process_numbers():
     if app.config["predictor"] is None:
-        app.config["predictor"] = prediction_models.get_predictor(app.config["model_name"])
+        app.config["predictor"] = load_predictor(app.config["model_name"])
 
-    data = request.get_json()
+    data = request.get_json(silent=True) or {}
     app.logger.info(f"Request data: {data}")
 
     try:
-        total_meters = float(data["area"])
-        floors_count = int(data["total_floors"])
-        rooms_1 = int(data["rooms"]) == 1
-        rooms_2 = int(data["rooms"]) == 2
-        rooms_3 = int(data["rooms"]) == 3
-        first_floor = int(data["floor"]) == 1
-        last_floor = int(data["floor"]) == floors_count
+        features = _parse_features(data)
     except (ValueError, KeyError, TypeError) as exc:
-        log_prediction(raw_input=data or {}, features=None, output_price=None, status="error", error=str(exc))
-        return {"status": "error", "data": "Ошибка парсинга данных"}
+        log_prediction(raw_input=data, features=None, output_price=None,
+                       status="error", error=str(exc))
+        return {"status": "error", "data": "Ошибка парсинга данных"}, 400
 
-    features = {
-        "total_meters": total_meters,
-        "floors_count": floors_count,
-        "rooms_1": rooms_1,
-        "rooms_2": rooms_2,
-        "rooms_3": rooms_3,
-        "first_floor": first_floor,
-        "last_floor": last_floor,
-    }
     row = [features[name] for name in prediction_models.FEATURES]
 
     try:
-        price = app.config["predictor"]([row])[0]
-        price = int(price)
+        price = int(app.config["predictor"]([row])[0])
     except NotImplementedError as exc:
         app.logger.error(f"Model error: {exc}")
-        log_prediction(raw_input=data, features=features, output_price=None, status="error", error=str(exc))
+        log_prediction(raw_input=data, features=features, output_price=None,
+                       status="error", error=str(exc))
         return {"status": "error", "data": str(exc)}, 501
+    except Exception as exc:
+        app.logger.exception(f"Unexpected model error: {exc}")
+        log_prediction(raw_input=data, features=features, output_price=None,
+                       status="error", error=str(exc))
+        return {"status": "error", "data": "Внутренняя ошибка модели"}, 500
 
     app.logger.info(f"Prediction: {price} | Features: {features}")
     log_prediction(raw_input=data, features=features, output_price=price, status="success")
+    return {"status": "success", "data": price, "features": features}
 
-    return {"status": "success", "data": price}
+
+@app.route("/api/comment", methods=["POST"])
+@auth.login_required
+def comment():
+    """Генерирует комментарий Qwen к предсказанию цены."""
+    data = request.get_json(silent=True) or {}
+    price = data.get("price")
+    features = data.get("features")
+    if price is None or not isinstance(features, dict):
+        return {"status": "error", "data": "Нужны поля price и features"}, 400
+    try:
+        text = llm_client.generate_comment(features, int(price))
+    except Exception as exc:
+        app.logger.warning(f"LLM error: {exc}")
+        return {"status": "error", "data": str(exc)}, 503
+    return {"status": "success", "data": text}
+
+
+def _load_demo_xy():
+    path = "features/all_features.csv"
+    if os.path.exists(path):
+        try:
+            df = pd.read_csv(path).dropna(subset=["area", "rooms", "floor", "total_floors", "price"])
+            df = df[(df["price"] > 0) & (df["area"] > 0) & (df["total_floors"] >= 1)]
+            if len(df) >= 5:
+                X = [
+                    [
+                        float(r.area), int(r.total_floors),
+                        int(r.rooms) == 1, int(r.rooms) == 2, int(r.rooms) == 3,
+                        int(r.floor) == 1, int(r.floor) == int(r.total_floors),
+                    ]
+                    for r in df.itertuples()
+                ]
+                y = df["price"].astype(float).tolist()
+                return X, y
+        except Exception as exc:
+            app.logger.warning(f"Не удалось загрузить реальные данные для метрик: {exc}")
+
+    demo_X = [
+        [40.0, 9, 1, 0, 0, False, False],
+        [60.0, 12, 0, 1, 0, False, False],
+        [80.0, 17, 0, 0, 1, False, True],
+    ]
+    demo_y = [9_500_000, 14_200_000, 21_000_000]
+    return demo_X, demo_y
+
+
+@app.route("/api/metrics", methods=["GET"])
+@auth.login_required
+def metrics():
+    X, y = _load_demo_xy()
+    results = prediction_models.compare_models(X, y)
+    return jsonify({"status": "success", "data": results})
 
 
 @app.route("/dashboard")
@@ -235,14 +325,13 @@ def dashboard():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "-m",
-        "--model",
+        "-m", "--model",
         help="Имя модели из service/predict.py или путь к сохранённой .pkl модели",
         default=MODEL_NAME,
     )
     args = parser.parse_args()
 
     app.config["model_name"] = args.model
-    app.config["predictor"] = prediction_models.get_predictor(args.model)
+    app.config["predictor"] = load_predictor(args.model)
     app.logger.info(f"Use model: {args.model}")
-    app.run(debug=True, port=5500)
+    app.run(debug=True, port=PORT)

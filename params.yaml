@@ -1,0 +1,18 @@
+preprocess:
+  data_dir: ./data
+  out_dir: ./features
+  out_name: all_features.csv
+
+train:
+  data_path: features/all_features.csv
+  target_col: price
+  test_size: 0.2
+  random_state: 42
+  models:
+    - baseline_const
+    - ridge
+    - linear
+    - random_forest
+  alpha: 100
+  rf_n_estimators: 200
+  rf_max_depth: 12
