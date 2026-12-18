@@ -1,0 +1,39 @@
+artifact_path: mlflow-artifacts:/1/models/m-a23ffcffc86e43f3af3930f302228e3e/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.15.2
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.10.0
+    skops_trusted_types:
+    - sklearn.tree._tree.Tree
+is_signature_from_type_hint: false
+mlflow_version: 3.18.1
+model_id: m-a23ffcffc86e43f3af3930f302228e3e
+model_size_bytes: 6446901
+model_uuid: m-a23ffcffc86e43f3af3930f302228e3e
+prompts: null
+run_id: fc53f6c3b2254eea85bc999f61b023e0
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "total_meters", "required": true}, {"type":
+    "long", "name": "floors_count", "required": true}, {"type": "long", "name": "rooms_1",
+    "required": true}, {"type": "long", "name": "rooms_2", "required": true}, {"type":
+    "long", "name": "rooms_3", "required": true}, {"type": "boolean", "name": "first_floor",
+    "required": true}, {"type": "boolean", "name": "last_floor", "required": true}]'
+  outputs: '[{"type": "double", "required": true}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-12-18 10:54:15.960165'

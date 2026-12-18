@@ -1,0 +1,27 @@
+stages:
+  preprocess:
+    cmd: python preprocess.py --folder ${preprocess.data_dir} --out-dir ${preprocess.out_dir} --out-name ${preprocess.out_name}
+    deps:
+      - preprocess.py
+      - ${preprocess.data_dir}
+    params:
+      - preprocess.data_dir
+      - preprocess.out_dir
+      - preprocess.out_name
+    outs:
+      - ${preprocess.out_dir}/${preprocess.out_name}
+
+  train:
+    cmd: python train.py
+    deps:
+      - train.py
+      - ${train.data_path}
+    params:
+      - train.data_path
+      - train.target_col
+      - train.test_size
+      - train.random_state
+      - train.model
+      - train.alpha
+    outs:
+      - models/champion.pkl
