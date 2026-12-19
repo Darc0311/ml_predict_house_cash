@@ -1,0 +1,1 @@
+{"columns": ["total_meters", "floors_count", "rooms_1", "rooms_2", "rooms_3", "first_floor", "last_floor"], "data": [[32.3, 8, 1, 0, 0, false, false], [40.2, 33, 1, 0, 0, false, false], [88.6, 32, 0, 0, 1, false, false]]}

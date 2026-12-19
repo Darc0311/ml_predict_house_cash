@@ -725,3 +725,71 @@ TypeError: mlflow_champion() takes 0 positional arguments but 1 was given
 [2026-12-18 15:19:36,498] WARNING in llm: Qwen API error: 401 Client Error: Unauthorized for url: https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions
 [2026-12-18 15:19:36,500] WARNING in app: LLM error: Не удалось получить комментарий от Qwen: 401 Client Error: Unauthorized for url: https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions
 [2026-12-18 15:19:36,505] INFO in _internal: 127.0.0.1 - - [18/Dec/2026 15:19:36] "[35m[1mPOST /api/comment HTTP/1.1[0m" 503 -
+[2026-12-19 12:23:04,663] INFO in app: Use model: baseline_const
+[2026-12-19 12:23:04,697] INFO in _internal: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[2026-12-19 12:23:04,697] INFO in _internal: [33mPress CTRL+C to quit[0m
+[2026-12-19 12:23:04,702] INFO in _internal:  * Restarting with stat
+[2026-12-19 12:23:06,815] INFO in app: Use model: baseline_const
+[2026-12-19 12:23:06,828] WARNING in _internal:  * Debugger is active!
+[2026-12-19 12:23:06,880] INFO in _internal:  * Debugger PIN: 543-575-223
+[2026-12-19 12:24:23,317] DEBUG in connectionpool: Starting new HTTP connection (1): localhost:5001
+[2026-12-19 12:24:25,705] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow/registered-models/alias?name=LinReg&alias=champion HTTP/1.1" 200 490
+[2026-12-19 12:24:25,707] INFO in predict: Найдена модель LinReg по алиасу @champion (v3)
+[2026-12-19 12:24:25,708] INFO in predict: Загружаем champion-модель из MLflow: models:/LinReg@champion
+[2026-12-19 12:24:25,826] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow/registered-models/alias?name=LinReg&alias=champion HTTP/1.1" 200 490
+[2026-12-19 12:24:25,926] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow/registered-models/get?name=LinReg HTTP/1.1" 200 763
+[2026-12-19 12:24:25,957] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow/model-versions/get-download-uri?name=LinReg&version=3 HTTP/1.1" 200 95
+[2026-12-19 12:24:25,978] DEBUG in connectionpool: Starting new HTTP connection (1): localhost:5001
+[2026-12-19 12:24:28,031] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts?path=1%2Fmodels%2Fm-09be696fbcec476a9c53e3b847ff2c9f%2Fartifacts HTTP/1.1" 200 666
+[2026-12-19 12:24:28,073] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts?path=1%2Fmodels%2Fm-09be696fbcec476a9c53e3b847ff2c9f%2Fartifacts HTTP/1.1" 200 666
+[2026-12-19 12:24:28,114] DEBUG in connectionpool: Starting new HTTP connection (1): localhost:5001
+[2026-12-19 12:24:30,145] DEBUG in connectionpool: http://localhost:5001 "GET /api/3.0/mlflow/server-info HTTP/1.1" 200 509
+[2026-12-19 12:24:30,233] DEBUG in connectionpool: Starting new HTTP connection (2): localhost:5001
+[2026-12-19 12:24:30,244] DEBUG in connectionpool: Starting new HTTP connection (3): localhost:5001
+[2026-12-19 12:24:30,255] DEBUG in connectionpool: Starting new HTTP connection (4): localhost:5001
+[2026-12-19 12:24:30,266] DEBUG in connectionpool: Starting new HTTP connection (5): localhost:5001
+[2026-12-19 12:24:30,282] DEBUG in connectionpool: Starting new HTTP connection (6): localhost:5001
+[2026-12-19 12:24:30,295] DEBUG in connectionpool: Starting new HTTP connection (7): localhost:5001
+[2026-12-19 12:24:31,829] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts/1/models/m-09be696fbcec476a9c53e3b847ff2c9f/artifacts/MLmodel HTTP/1.1" 200 1483
+[2026-12-19 12:24:32,325] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts/1/models/m-09be696fbcec476a9c53e3b847ff2c9f/artifacts/input_example.json HTTP/1.1" 200 221
+[2026-12-19 12:24:32,332] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts/1/models/m-09be696fbcec476a9c53e3b847ff2c9f/artifacts/conda.yaml HTTP/1.1" 200 276
+[2026-12-19 12:24:32,412] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts/1/models/m-09be696fbcec476a9c53e3b847ff2c9f/artifacts/python_env.yaml HTTP/1.1" 200 113
+[2026-12-19 12:24:32,426] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts/1/models/m-09be696fbcec476a9c53e3b847ff2c9f/artifacts/model.skops HTTP/1.1" 200 6446117
+[2026-12-19 12:24:32,441] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts/1/models/m-09be696fbcec476a9c53e3b847ff2c9f/artifacts/requirements.txt HTTP/1.1" 200 131
+[2026-12-19 12:24:32,444] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts/1/models/m-09be696fbcec476a9c53e3b847ff2c9f/artifacts/serving_input_example.json HTTP/1.1" 200 563
+[2026-12-19 12:24:40,929] INFO in app: Use model: mlflow_champion
+[2026-12-19 12:24:40,952] INFO in _internal: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[2026-12-19 12:24:40,953] INFO in _internal: [33mPress CTRL+C to quit[0m
+[2026-12-19 12:24:40,957] INFO in _internal:  * Restarting with stat
+[2026-12-19 12:24:45,829] DEBUG in connectionpool: Starting new HTTP connection (1): localhost:5001
+[2026-12-19 12:24:47,952] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow/registered-models/alias?name=LinReg&alias=champion HTTP/1.1" 200 490
+[2026-12-19 12:24:47,956] INFO in predict: Найдена модель LinReg по алиасу @champion (v3)
+[2026-12-19 12:24:47,960] INFO in predict: Загружаем champion-модель из MLflow: models:/LinReg@champion
+[2026-12-19 12:24:48,096] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow/registered-models/alias?name=LinReg&alias=champion HTTP/1.1" 200 490
+[2026-12-19 12:24:48,138] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow/registered-models/get?name=LinReg HTTP/1.1" 200 763
+[2026-12-19 12:24:48,159] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow/model-versions/get-download-uri?name=LinReg&version=3 HTTP/1.1" 200 95
+[2026-12-19 12:24:48,180] DEBUG in connectionpool: Starting new HTTP connection (1): localhost:5001
+[2026-12-19 12:24:50,226] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts?path=1%2Fmodels%2Fm-09be696fbcec476a9c53e3b847ff2c9f%2Fartifacts HTTP/1.1" 200 666
+[2026-12-19 12:24:50,263] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts?path=1%2Fmodels%2Fm-09be696fbcec476a9c53e3b847ff2c9f%2Fartifacts HTTP/1.1" 200 666
+[2026-12-19 12:24:50,295] DEBUG in connectionpool: Starting new HTTP connection (1): localhost:5001
+[2026-12-19 12:24:52,532] DEBUG in connectionpool: http://localhost:5001 "GET /api/3.0/mlflow/server-info HTTP/1.1" 200 509
+[2026-12-19 12:24:52,567] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts/1/models/m-09be696fbcec476a9c53e3b847ff2c9f/artifacts/MLmodel HTTP/1.1" 200 1483
+[2026-12-19 12:24:52,586] DEBUG in connectionpool: Starting new HTTP connection (2): localhost:5001
+[2026-12-19 12:24:52,586] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts/1/models/m-09be696fbcec476a9c53e3b847ff2c9f/artifacts/conda.yaml HTTP/1.1" 200 276
+[2026-12-19 12:24:52,601] DEBUG in connectionpool: Starting new HTTP connection (3): localhost:5001
+[2026-12-19 12:24:52,605] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts/1/models/m-09be696fbcec476a9c53e3b847ff2c9f/artifacts/python_env.yaml HTTP/1.1" 200 113
+[2026-12-19 12:24:52,621] DEBUG in connectionpool: Starting new HTTP connection (4): localhost:5001
+[2026-12-19 12:24:52,625] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts/1/models/m-09be696fbcec476a9c53e3b847ff2c9f/artifacts/requirements.txt HTTP/1.1" 200 131
+[2026-12-19 12:24:54,636] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts/1/models/m-09be696fbcec476a9c53e3b847ff2c9f/artifacts/serving_input_example.json HTTP/1.1" 200 563
+[2026-12-19 12:24:54,653] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts/1/models/m-09be696fbcec476a9c53e3b847ff2c9f/artifacts/model.skops HTTP/1.1" 200 6446117
+[2026-12-19 12:24:54,667] DEBUG in connectionpool: http://localhost:5001 "GET /api/2.0/mlflow-artifacts/artifacts/1/models/m-09be696fbcec476a9c53e3b847ff2c9f/artifacts/input_example.json HTTP/1.1" 200 221
+[2026-12-19 12:25:01,941] INFO in app: Use model: mlflow_champion
+[2026-12-19 12:25:01,955] WARNING in _internal:  * Debugger is active!
+[2026-12-19 12:25:01,970] INFO in _internal:  * Debugger PIN: 543-575-223
+[2026-12-19 12:27:16,676] INFO in app: Request data: {'area': 56.0, 'rooms': 2, 'total_floors': 9, 'floor': 5}
+[2026-12-19 12:27:16,914] INFO in app: Prediction: 23039739 | Features: {'total_meters': 56.0, 'floors_count': 9, 'rooms_1': False, 'rooms_2': True, 'rooms_3': False, 'first_floor': False, 'last_floor': False, 'floor': 5}
+[2026-12-19 12:27:16,946] INFO in _internal: 127.0.0.1 - - [19/Dec/2026 12:27:16] "POST /api/numbers HTTP/1.1" 200 -
+[2026-12-19 12:27:26,529] INFO in _internal: 127.0.0.1 - - [19/Dec/2026 12:27:26] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+[2026-12-19 12:27:31,689] INFO in _internal: 127.0.0.1 - - [19/Dec/2026 12:27:31] "GET /dashboard HTTP/1.1" 200 -
