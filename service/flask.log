@@ -489,3 +489,36 @@ TypeError: mlflow_champion() takes 0 positional arguments but 1 was given
 [2026-12-18 14:13:25,759] INFO in app: Request data: {'area': '1', 'rooms': '5', 'total_floors': '7', 'floor': '3'}
 [2026-12-18 14:13:25,826] INFO in app: Prediction: 14863306 | Features: {'total_meters': 1.0, 'floors_count': 7, 'rooms_1': False, 'rooms_2': False, 'rooms_3': False, 'first_floor': False, 'last_floor': False}
 [2026-12-18 14:13:25,827] INFO in _internal: 127.0.0.1 - - [18/Dec/2026 14:13:25] "POST /api/numbers HTTP/1.1" 200 -
+[2026-12-19 15:25:23,407] INFO in predict: Загружаем champion-модель из файла: models\champion.pkl
+[2026-12-19 15:25:25,421] INFO in app: Use model: mlflow_champion
+[2026-12-19 15:25:25,465] INFO in _internal: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[2026-12-19 15:25:25,466] INFO in _internal: [33mPress CTRL+C to quit[0m
+[2026-12-19 15:25:25,473] INFO in _internal:  * Restarting with stat
+[2026-12-19 15:25:27,419] INFO in predict: Загружаем champion-модель из файла: models\champion.pkl
+[2026-12-19 15:25:29,799] INFO in app: Use model: mlflow_champion
+[2026-12-19 15:25:29,824] WARNING in _internal:  * Debugger is active!
+[2026-12-19 15:25:29,839] INFO in _internal:  * Debugger PIN: 543-575-223
+[2026-12-19 15:25:47,711] INFO in _internal: 127.0.0.1 - - [19/Dec/2026 15:25:47] "[31m[1mPOST /api/numbers HTTP/1.1[0m" 401 -
+[2026-12-19 15:26:11,083] INFO in _internal: 127.0.0.1 - - [19/Dec/2026 15:26:11] "[31m[1mPOST /api/numbers HTTP/1.1[0m" 401 -
+[2026-12-19 15:29:13,695] INFO in _internal: 127.0.0.1 - - [19/Dec/2026 15:29:13] "[31m[1mPOST /api/numbers HTTP/1.1[0m" 401 -
+[2026-12-19 15:35:05,791] INFO in _internal: 127.0.0.1 - - [19/Dec/2026 15:35:05] "[31m[1mPOST /api/numbers HTTP/1.1[0m" 401 -
+[2026-12-19 15:35:11,130] WARNING in _internal:  * Debugger is active!
+[2026-12-19 15:35:11,131] INFO in _internal:  * Debugger PIN: 543-575-223
+[2026-12-19 15:35:11,731] INFO in _internal: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[2026-12-19 15:35:11,732] INFO in _internal: [33mPress CTRL+C to quit[0m
+[2026-12-19 15:35:11,733] INFO in _internal:  * Restarting with stat
+[2026-12-19 15:35:16,748] INFO in predict: Загружаем champion-модель из файла: models\champion.pkl
+[2026-12-19 15:35:18,662] INFO in app: Use model: mlflow_champion
+[2026-12-19 15:35:18,695] INFO in _internal: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[2026-12-19 15:35:18,695] INFO in _internal: [33mPress CTRL+C to quit[0m
+[2026-12-19 15:35:18,702] INFO in _internal:  * Restarting with stat
+[2026-12-19 15:35:20,427] INFO in predict: Загружаем champion-модель из файла: models\champion.pkl
+[2026-12-19 15:35:22,391] INFO in app: Use model: mlflow_champion
+[2026-12-19 15:35:22,412] WARNING in _internal:  * Debugger is active!
+[2026-12-19 15:35:22,425] INFO in _internal:  * Debugger PIN: 543-575-223
+[2026-12-19 15:35:30,549] INFO in app: Request data: {'area': 56.0, 'rooms': 2, 'total_floors': 9, 'floor': 5}
+[2026-12-19 15:35:30,762] INFO in app: Prediction: 23039739 | Features: {'total_meters': 56.0, 'floors_count': 9, 'rooms_1': False, 'rooms_2': True, 'rooms_3': False, 'first_floor': False, 'last_floor': False}
+[2026-12-19 15:35:30,765] INFO in _internal: 127.0.0.1 - - [19/Dec/2026 15:35:30] "POST /api/numbers HTTP/1.1" 200 -
