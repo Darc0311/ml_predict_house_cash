@@ -1,0 +1,42 @@
+{
+  "dataframe_split": {
+    "columns": [
+      "total_meters",
+      "floors_count",
+      "rooms_1",
+      "rooms_2",
+      "rooms_3",
+      "first_floor",
+      "last_floor"
+    ],
+    "data": [
+      [
+        165.0,
+        20,
+        0,
+        0,
+        0,
+        false,
+        false
+      ],
+      [
+        42.8,
+        8,
+        0,
+        1,
+        0,
+        false,
+        false
+      ],
+      [
+        50.1,
+        9,
+        0,
+        0,
+        1,
+        false,
+        false
+      ]
+    ]
+  }
+}
