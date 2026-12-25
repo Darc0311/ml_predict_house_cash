@@ -1,4 +1,8 @@
+# Игнорируем всё, что не относится к данным/фичам
+service/flask.log
+service/predictions.db
+**/__pycache__/
 *.pyc
-*.log
-data/
-features/
+.env
+venv/
+.pytest_cache/
