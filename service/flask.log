@@ -513,3 +513,5 @@ TypeError: mlflow_champion() takes 0 positional arguments but 1 was given
 [2026-12-18 14:28:27,093] INFO in app: Prediction: 10000000 | Features: {'total_meters': 56.0, 'floors_count': 9, 'rooms_1': False, 'rooms_2': True, 'rooms_3': False, 'first_floor': False, 'last_floor': False}
 [2026-12-18 14:28:27,106] INFO in _internal: 127.0.0.1 - - [18/Dec/2026 14:28:27] "POST /api/numbers HTTP/1.1" 200 -
 [2026-12-18 14:28:41,206] INFO in _internal: 127.0.0.1 - - [18/Dec/2026 14:28:41] "GET /dashboard HTTP/1.1" 200 -
+[2026-12-25 19:41:45,062] INFO in app: Request data: {'area': 56.0, 'floor': 5, 'rooms': 2, 'total_floors': 9}
+[2026-12-25 19:41:45,070] INFO in app: Prediction: 14615776 | Features: {'total_meters': 56.0, 'floors_count': 9, 'rooms_1': False, 'rooms_2': True, 'rooms_3': False, 'first_floor': False, 'last_floor': False}
