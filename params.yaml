@@ -1,19 +1,18 @@
 preprocess:
   data_dir: ./data
   out_dir: ./features
-  out_name: train_features.csv
+  out_name: all_features.csv
 
 train:
-  data_path: features/train_features.csv
-  raw_data_dir: ./data
+  data_path: features/all_features.csv
   target_col: price
   test_size: 0.2
   random_state: 42
+  models:
+    - baseline_const
+    - ridge
+    - linear
+    - random_forest
   alpha: 100
   rf_n_estimators: 200
   rf_max_depth: 12
-  log_target: true
-
-service:
-  port: 5000
-  qwen_model: qwen2.5-7b-instruct

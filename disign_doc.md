@@ -110,12 +110,6 @@
 * **Error Rate:** доля 5xx ошибок.
 * **Data Drift:** сравнение распределения входных признаков (площадь, комнаты) с тренировочным датасетом.
 
-### 6.3. LLM-комментарий (Qwen через OpenAI-compatible API)
-- `service/llm.py` вызывает `POST {QWEN_API_BASE}/chat/completions` с моделью `QWEN_MODEL` и ключом `QWEN_API_KEY`.
-- Пример: DashScope (`https://dashscope.aliyuncs.com/compatible-mode/v1`, модель `qwen2.5-7b-instruct`) или локальный vLLM/TGI (`http://localhost:8000/v1`).
-- Эндпоинт `POST /api/comment` (Bearer `secret_token`) принимает `{price, features}` и возвращает текстовый комментарий.
-- На главной странице комментарий запрашивается автоматически после предсказания цены.
-
 ## 7. Риски и компромиссы
 * Мало данных (~80 строк после парсинга) → метрики моделей нестабильны, сравнение носит демонстрационный характер.
 * `lin_reg` пока не обучена (`NotImplementedError`) — на стадии 1 это допустимо.

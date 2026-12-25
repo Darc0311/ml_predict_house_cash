@@ -49,10 +49,7 @@ MODEL_NAME = config.get("MODEL_NAME", "baseline_const")
 ORIGIN = config.get("ORIGIN", "http://localhost:5000")
 PORT = int(config.get("PORT", 5000))
 
-for key in (
-    "MLFLOW_TRACKING_URI", "MLFLOW_MODEL_NAME", "CHAMPION_TAG", "CHAMPION_PATH",
-    "QWEN_API_BASE", "QWEN_API_KEY", "QWEN_MODEL", "QWEN_TIMEOUT",
-):
+for key in ("MLFLOW_TRACKING_URI", "MLFLOW_MODEL_NAME", "CHAMPION_TAG", "CHAMPION_PATH"):
     if config.get(key) and not os.getenv(key):
         os.environ[key] = config[key]
 
@@ -70,10 +67,8 @@ def verify_token(token):
 
 try:
     from . import predict as prediction_models
-    from . import llm as llm_client
 except ImportError:
     import predict as prediction_models
-    import llm as llm_client
 
 DB_PATH = "service/predictions.db"
 
@@ -176,6 +171,7 @@ init_db()
 
 # ----------------------------- Предиктор -----------------------------
 def load_predictor(name):
+    """Возвращает готовый предиктор predict(X)."""
     if name in prediction_models.MODELS:
         obj = prediction_models.MODELS[name]
         try:
@@ -197,23 +193,6 @@ def load_predictor(name):
     return joblib.load(name).predict
 
 
-def _parse_features(data):
-    total_meters = float(data["area"])
-    floors_count = int(data["total_floors"])
-    rooms = int(data["rooms"])
-    floor = int(data["floor"])
-    return {
-        "total_meters": total_meters,
-        "floors_count": floors_count,
-        "rooms_1": rooms == 1,
-        "rooms_2": rooms == 2,
-        "rooms_3": rooms == 3,
-        "first_floor": floor == 1,
-        "last_floor": floor == floors_count,
-        "floor": floor,
-    }
-
-
 # ----------------------------- Маршруты -----------------------------
 @app.route("/")
 def index():
@@ -230,12 +209,29 @@ def process_numbers():
     app.logger.info(f"Request data: {data}")
 
     try:
-        features = _parse_features(data)
+        total_meters = float(data["area"])
+        floors_count = int(data["total_floors"])
+        rooms = int(data["rooms"])
+        floor = int(data["floor"])
+        rooms_1 = rooms == 1
+        rooms_2 = rooms == 2
+        rooms_3 = rooms == 3
+        first_floor = floor == 1
+        last_floor = floor == floors_count
     except (ValueError, KeyError, TypeError) as exc:
         log_prediction(raw_input=data, features=None, output_price=None,
                        status="error", error=str(exc))
         return {"status": "error", "data": "Ошибка парсинга данных"}, 400
 
+    features = {
+        "total_meters": total_meters,
+        "floors_count": floors_count,
+        "rooms_1": rooms_1,
+        "rooms_2": rooms_2,
+        "rooms_3": rooms_3,
+        "first_floor": first_floor,
+        "last_floor": last_floor,
+    }
     row = [features[name] for name in prediction_models.FEATURES]
 
     try:
@@ -253,24 +249,7 @@ def process_numbers():
 
     app.logger.info(f"Prediction: {price} | Features: {features}")
     log_prediction(raw_input=data, features=features, output_price=price, status="success")
-    return {"status": "success", "data": price, "features": features}
-
-
-@app.route("/api/comment", methods=["POST"])
-@auth.login_required
-def comment():
-    """Генерирует комментарий Qwen к предсказанию цены."""
-    data = request.get_json(silent=True) or {}
-    price = data.get("price")
-    features = data.get("features")
-    if price is None or not isinstance(features, dict):
-        return {"status": "error", "data": "Нужны поля price и features"}, 400
-    try:
-        text = llm_client.generate_comment(features, int(price))
-    except Exception as exc:
-        app.logger.warning(f"LLM error: {exc}")
-        return {"status": "error", "data": str(exc)}, 503
-    return {"status": "success", "data": text}
+    return {"status": "success", "data": price}
 
 
 def _load_demo_xy():

@@ -13,7 +13,6 @@ sys.path.insert(0, SERVICE_DIR)
 
 import app as flask_app
 import predict as prediction_models
-import llm as llm_client
 
 
 @pytest.fixture()
@@ -85,19 +84,3 @@ def test_api_predict_and_sqlite_logging(client):
     dash_resp = client.get("/dashboard")
     assert dash_resp.status_code == 200
     assert "ci_ridge_model" in dash_resp.get_data(as_text=True)
-
-
-def test_api_comment_with_mocked_ollama(client, monkeypatch):
-    monkeypatch.setattr(
-        llm_client, "generate_comment",
-        lambda features, price: "Тестовый комментарий Qwen про цену."
-    )
-    resp = client.post(
-        "/api/comment",
-        json={"price": 10_000_000, "features": {"total_meters": 56.0, "floors_count": 9}},
-        headers={"Authorization": f"Bearer {flask_app.APP_TOKEN}"},
-    )
-    assert resp.status_code == 200
-    body = resp.get_json()
-    assert body["status"] == "success"
-    assert "Qwen" in body["data"]

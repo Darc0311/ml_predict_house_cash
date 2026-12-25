@@ -16,4 +16,3 @@ mlflow
 ruff
 numpy
 pytest
-requests
